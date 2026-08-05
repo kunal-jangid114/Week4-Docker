@@ -1,0 +1,19 @@
+services:
+  web:
+    image: mywebsite
+    container_name: website
+
+    ports:
+      - "8082:80"
+
+    volumes:
+      - myvolume:/usr/share/nginx/html
+
+    networks:
+      - mynetwork
+
+volumes:
+  myvolume:
+
+networks:
+  mynetwork:
