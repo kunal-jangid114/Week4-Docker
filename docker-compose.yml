@@ -1,19 +1,45 @@
 services:
-  web:
-    image: mywebsite
-    container_name: website
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
 
     ports:
-      - "8082:80"
+      - "8080:80"
+
+    networks:
+      - mynetwork
+
+  backend:
+    build: ./backend
+    container_name: backend
+
+    ports:
+      - "3000:3000"
+
+    networks:
+      - mynetwork
+
+  database:
+    image: mysql:8
+
+    container_name: database
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
 
     volumes:
-      - myvolume:/usr/share/nginx/html
+      - mysql_data:/var/lib/mysql
 
     networks:
       - mynetwork
 
 volumes:
-  myvolume:
+
+  mysql_data:
 
 networks:
+
   mynetwork:
